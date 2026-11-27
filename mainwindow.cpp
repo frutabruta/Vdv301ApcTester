@@ -17,6 +17,8 @@ MainWindow::MainWindow(QWidget *parent)
     pcsSubscriber.ignoreSubscribeError=true;
     pcsSubscriber.setSubnetMask(23);
     pcsSubscriber.start();
+
+    vdv301MessageLogHandler.initialize();
 }
 
 MainWindow::~MainWindow()
@@ -42,13 +44,17 @@ void MainWindow::slotDataReceived(QString data)
     ui->plainTextEdit_receivedData->setPlainText(data);
 
     int inCount=0;
-
     int outCount=0;
+    int doorId=0;
 
-    xmlParserPcs.parseBasicNumbers(data,inCount,outCount);
+    xmlParserPcs.parseBasicNumbers(data,inCount,outCount,doorId);
 
     ui->label_in->setText(QString::number(inCount));
     ui->label_out->setText(QString::number(outCount));
+
+
+    vdv301MessageLogHandler.addRecord(QDateTime::currentDateTime(),data,inCount,outCount,doorId);
+
 
 
 }
@@ -131,5 +137,11 @@ void MainWindow::on_pushButton_setData0_clicked()
 void MainWindow::on_pushButton_purgeSubscribers_clicked()
 {
     pcsSubscriber.pcsPublisherList.clear();
+}
+
+
+void MainWindow::on_pushButton_purgeDb_clicked()
+{
+    vdv301MessageLogHandler.truncateDb();
 }
 

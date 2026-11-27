@@ -2,6 +2,7 @@ QT += core gui
 QT += httpserver
 QT += network
 QT += xml
+QT += sql
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
 CONFIG += c++17
@@ -31,10 +32,12 @@ SOURCES += \
     VDV301subscriber/vdv301pcsalldata.cpp \
     VDV301subscriber/xmlgeneratorsubscriberpcs.cpp \
     VDV301subscriber/xmlparserpcs.cpp \
+    XmlRopidImportStream/sqlitebase.cpp \
     itxptsubscriber.cpp \
     itxptxmlgeneratorsubscriber.cpp \
     main.cpp \
-    mainwindow.cpp
+    mainwindow.cpp \
+    vdv301messagelogger.cpp
 
 
 HEADERS += \
@@ -52,9 +55,11 @@ HEADERS += \
     VDV301subscriber/vdv301countingobject.h \
     VDV301subscriber/xmlgeneratorsubscriberpcs.h \
     VDV301subscriber/xmlparserpcs.h \
+    XmlRopidImportStream/sqlitebase.h \
     itxptsubscriber.h \
     itxptxmlgeneratorsubscriber.h \
-    mainwindow.h
+    mainwindow.h \
+    vdv301messagelogger.h
 
 
 FORMS += \

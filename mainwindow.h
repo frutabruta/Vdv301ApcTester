@@ -5,6 +5,7 @@
 
 #include "VDV301subscriber/pcssubscriber.h"
 #include "VDV301subscriber/xmlparserpcs.h"
+#include "vdv301messagelogger.h"
 
 
 QT_BEGIN_NAMESPACE
@@ -39,10 +40,14 @@ private slots:
 
     void on_pushButton_purgeSubscribers_clicked();
 
+    void on_pushButton_purgeDb_clicked();
+
 private:
     Ui::MainWindow *ui;
 
     PcsSubscriber pcsSubscriber;
+
+    Vdv301MessageLogger vdv301MessageLogHandler;
     void allConnects();
 
     XmlParserPcs xmlParserPcs;

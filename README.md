@@ -4,6 +4,9 @@ Program to read count numbers from Iris Irma 6 sensor using IBIS-IP protocol (VD
 
 
 ## Changelog 
+- 20261127_0101
+    - added sqlite message logger
+
 - 20261126_1845
     - update VDV301subscriber submodule to support Qt 6.11
 
@@ -16,5 +19,6 @@ Program to read count numbers from Iris Irma 6 sensor using IBIS-IP protocol (VD
     - base of ITXPTsubscriber
     - moved subscriber classes to VDV301subscriber submodule
     - first functional implementation of multiple publisher subscriber
+    
 - 20250331_1929
     - initial commit
